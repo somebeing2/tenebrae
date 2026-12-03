@@ -138,12 +138,12 @@ function init(): void {
     hintEl.textContent = done
       ? "Open your eyes. Press Space to rest again."
       : running
-        ? "Close your eyes — move the mouse to show controls"
+        ? "Close your eyes. Move the mouse to show controls"
         : "Choose a length below, then start";
 
     toggleLabel.textContent = running ? "Pause" : done ? "Rest again" : remainingMs < durationMs - 500 ? "Resume" : "Start rest";
 
-    document.title = running ? `${formatTime(remainingMs / 1000)} · Vantablack` : "Vantablack — rest your eyes";
+    document.title = running ? `${formatTime(remainingMs / 1000)} · Vantablack` : "Vantablack: rest your eyes";
   };
 
   /* ----------------------------------------------------------------- veil */
@@ -265,7 +265,7 @@ function init(): void {
     triggerFlash();
     const played = await audio.play(sound(), volume());
     if (!played && sound() === "custom") {
-      setNote("No custom sound loaded — using the soft chime.", true);
+      setNote("No custom sound loaded, so the soft chime is playing.", true);
       await audio.play("chime", volume());
     }
   };

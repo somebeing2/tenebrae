@@ -1,4 +1,4 @@
-# Vantablack — Implementation Plan
+# Vantablack: Implementation Plan
 
 ## Product (revised after user clarification)
 
@@ -6,7 +6,7 @@ The original Streamlit piece was a black screen with an info panel. Its real pur
 owner (high myopia, easily tired eyes), is an **eye-rest screen**: near-total darkness, a timer,
 fullscreen, and a soft cue when the rest is over. The educational content is secondary.
 
-**Root `/` — rest screen.**
+**Root `/`: rest screen.**
 - Pure #000000, muted greys, no grain; the clock is the brightest element.
 - Timer with seconds (`mm:ss`, hours when long), presets 1/5/10/15/20/30/45/60 min and a custom
   decimal-minutes field (`1.5` → `01:30`).
@@ -18,17 +18,17 @@ fullscreen, and a soft cue when the rest is over. The educational content is sec
   control and Test button.
 - `Space`, `R`, `F`, `T` shortcuts; tab title shows remaining time.
 
-**`/learn.html` — the reading page.**
+**`/learn.html`: the reading page.**
 The previously built long-form page is retained: pointer-revealed wordmark, 99.965% figures,
 reflectance light test, origin timeline, notes overlay. Linked from the rest screen and back.
 
 ## Implementation
 
 - Vite multi-page build (`index.html` + `learn.html`), vanilla TypeScript, static `dist` output.
-- `src/rest.ts` — timer state machine, fullscreen, wake lock, control veil, persistence.
-- `src/audio.ts` — Web Audio synthesis and custom-sound storage/decode.
+- `src/rest.ts`: timer state machine, fullscreen, wake lock, control veil, persistence.
+- `src/audio.ts`: Web Audio synthesis and custom-sound storage/decode.
 - `src/learn.ts` → existing modules (`main.ts`, `spotlight.ts`, `reveal.ts`, `lighttest.ts`).
-- `src/styles/rest.css` — low-luminance rest UI; `main.css` — reading page + shared tokens.
+- `src/styles/rest.css`: low-luminance rest UI; `main.css`: reading page + shared tokens.
 - `public/manus-routes.json` lists `/` and `/learn.html` (static hosting has no directory index).
 
 ## Design

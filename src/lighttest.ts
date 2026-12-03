@@ -31,12 +31,12 @@ export function initLightTest(container: HTMLElement, readout: HTMLElement | nul
   const announce = (swatch: HTMLButtonElement | null): void => {
     if (!readout) return;
     if (!swatch) {
-      readout.textContent = "Reflectance — move the light across a surface.";
+      readout.textContent = "Reflectance: move the light across a surface.";
       return;
     }
     const name = swatch.querySelector(".swatch__name")?.textContent ?? "";
     const value = swatch.querySelector(".swatch__num")?.textContent ?? "";
-    readout.textContent = `${name} — ${value} of light reflected.`;
+    readout.textContent = `${name}: ${value} of light reflected.`;
   };
 
   swatches.forEach((swatch) => {

@@ -22,7 +22,7 @@ place to rest, time the rest, and call you back with a soft sound.
   whole screen flashes white at the same moment, so the sound and the light arrive together.
 - **Stay on the page.** While a rest runs, leaving the tab pauses the timer and tells you why;
   the internal "Learn" link asks before it takes you away; closing or reloading prompts first.
-  (A web page cannot block other apps — for that, use the system's focus mode.)
+  (A web page cannot block other apps. For that, use the system's focus mode.)
 - **Details that help:** pause / resume, `+5` minutes, reset, `T` hides the timer entirely for
   true darkness, the screen is kept awake while resting, and the tab title shows the remaining
   time.
@@ -31,8 +31,8 @@ Keys: `Space` start/pause · `R` reset · `F` fullscreen · `T` hide timer.
 
 ## The reading page (`/learn.html`)
 
-The long-form page about Vantablack — the pointer-revealed wordmark, the 99.965% figure, the
-reflectance light test and the story of Surrey NanoSystems — is kept as a secondary page,
+The long-form page about Vantablack (the pointer-revealed wordmark, the 99.965% figure, the
+reflectance light test and the story of Surrey NanoSystems) is kept as a secondary page,
 linked from the rest screen.
 
 ## Run it

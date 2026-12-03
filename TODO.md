@@ -1,4 +1,4 @@
-# Vantablack — ToDo
+# Vantablack: ToDo
 
 ## [x] Hero: pure-black full-viewport opening with pointer-revealed wordmark
 - Full-viewport #000000 hero; VANTABLACK wordmark barely visible at rest (#191919).
