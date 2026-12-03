@@ -55,7 +55,7 @@ itself.
 
 ## Credits
 
-Built by Kevin Joseph. Vantablack® is a registered trademark of Surrey NanoSystems; this is an
+Built by Kevin Joseph with Manus. Vantablack® is a registered trademark of Surrey NanoSystems; this is an
 independent, non-commercial tribute.
 
 ## Where it is hosted
