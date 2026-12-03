@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vantablack: a study in lightlessness
+   Tenebrae: a study in lightlessness
    ========================================================================== */
 
 @font-face {
@@ -452,6 +452,15 @@ kbd {
   max-width: var(--max);
   margin: 0 auto;
   padding: clamp(110px, 15vh, 180px) var(--gutter);
+}
+
+/* Everything except the section label belongs in the wide content column.
+   Without this, auto-placement drops blocks such as .figures and .timeline
+   into the 200px label column and they overlap each other. */
+@media (min-width: 901px) {
+  .section > :not(.section__label) {
+    grid-column: 2;
+  }
 }
 
 .section__label {
@@ -1077,6 +1086,10 @@ kbd {
   .section {
     grid-template-columns: 1fr;
     gap: 34px;
+  }
+
+  .section > * {
+    grid-column: auto;
   }
 
   .section__label {
