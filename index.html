@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Vantablack — 99.965% of light, gone</title>
+    <meta
+      name="description"
+      content="Vantablack is the darkest material ever made — a forest of carbon nanotubes that swallows 99.965% of visible light. An interactive study in lightlessness."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Vantablack" />
+    <meta
+      property="og:description"
+      content="The darkest material ever made. Move your light to reveal it."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      html,
+      body {
+        background: #000;
+        margin: 0;
+      }
+    </style>
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-rule" aria-hidden="true"><span data-progress></span></div>
+
+    <header class="topbar" data-chrome>
+      <a class="mark" href="#top" aria-label="Vantablack, back to top">
+        <span class="mark__glyph" aria-hidden="true"></span>
+        <span class="mark__name">Vantablack</span>
+      </a>
+      <p class="topbar__readout mono" aria-hidden="true">
+        <span data-clock>--:--:--</span> <span class="dim">IST</span>
+        <span class="dot"></span>
+        <span class="dim">#000000</span>
+      </p>
+      <nav class="topbar__nav" aria-label="Primary">
+        <button class="link mono" type="button" data-fullscreen>
+          Fullscreen <kbd>F</kbd>
+        </button>
+        <button
+          class="info-btn mono"
+          type="button"
+          data-info-open
+          aria-haspopup="dialog"
+          aria-label="About this page"
+        >
+          ?
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- 00 — HERO -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__stage" data-stage>
+          <div class="hero__lamp" data-lamp aria-hidden="true"></div>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__ghost" aria-hidden="true">VANTABLACK</span>
+            <span class="hero__lit" data-lit>VANTABLACK</span>
+          </h1>
+
+          <p class="hero__sub mono" data-hero-sub>
+            <span>99.965%</span> of the light that hits it never leaves
+          </p>
+        </div>
+
+        <div class="hero__foot" data-chrome>
+          <p class="mono dim">A study in lightlessness</p>
+          <p class="mono hero__hint" data-hint>Move your cursor to reveal</p>
+          <a class="hero__scroll mono" href="#definition">
+            Scroll <span class="rule" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 01 — DEFINITION -->
+      <section class="section section--definition" id="definition" aria-labelledby="def-title">
+        <div class="section__label mono" data-reveal>
+          <span>01</span>
+          <span class="dim">Definition</span>
+        </div>
+
+        <div class="definition">
+          <h2 class="display" id="def-title" data-reveal>
+            Not a paint.<br />
+            A <em>forest</em> of carbon.
+          </h2>
+
+          <div class="definition__body">
+            <p class="lede" data-reveal>
+              Vantablack is a coating of carbon nanotubes grown vertically on a surface —
+              millions of them per square centimetre, each tube roughly twenty nanometres
+              across and up to thirty micrometres tall.
+            </p>
+            <p data-reveal>
+              Light that enters the forest does not bounce off it. It is caught between the
+              tubes, scattered, and absorbed until almost nothing survives the trip back out.
+              The result is a surface that reflects 0.036% of visible light — so little that
+              the eye stops reading it as a surface at all.
+            </p>
+            <p class="aside" data-reveal>
+              Depth cues fail. Edges dissolve. Looking at it is described, by people who have
+              stood in front of it, as looking into a hole cut out of the room.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — NUMBERS -->
+      <section class="section section--numbers" id="numbers" aria-labelledby="num-title">
+        <div class="section__label mono" data-reveal>
+          <span>02</span>
+          <span class="dim">Measurements</span>
+        </div>
+
+        <h2 class="display display--small" id="num-title" data-reveal>
+          The numbers are the point.
+        </h2>
+
+        <dl class="figures">
+          <div class="figure" data-reveal>
+            <dt class="mono dim">Visible light absorbed</dt>
+            <dd class="figure__value">
+              <span data-count="99.965" data-decimals="3">99.965</span><span class="unit">%</span>
+            </dd>
+          </div>
+          <div class="figure" data-reveal>
+            <dt class="mono dim">Reflectance at 700 nm</dt>
+            <dd class="figure__value">
+              <span data-count="0.036" data-decimals="3">0.036</span><span class="unit">%</span>
+            </dd>
+          </div>
+          <div class="figure" data-reveal>
+            <dt class="mono dim">Nanotube diameter</dt>
+            <dd class="figure__value">
+              <span class="approx">~</span><span data-count="20">20</span><span class="unit">nm</span>
+            </dd>
+          </div>
+          <div class="figure" data-reveal>
+            <dt class="mono dim">First demonstrated</dt>
+            <dd class="figure__value"><span data-count="2014">2014</span></dd>
+          </div>
+        </dl>
+
+        <div class="bars" data-reveal>
+          <div class="bars__head mono dim">
+            <span>Surface</span>
+            <span>Reflected light</span>
+          </div>
+          <div class="bar" style="--value: 2.5; --width: 100">
+            <span class="bar__name">Black acrylic paint</span>
+            <span class="bar__track"><span class="bar__fill"></span></span>
+            <span class="bar__num mono">2.5%</span>
+          </div>
+          <div class="bar" style="--value: 0.5; --width: 64">
+            <span class="bar__name">Black velvet</span>
+            <span class="bar__track"><span class="bar__fill"></span></span>
+            <span class="bar__num mono">0.5%</span>
+          </div>
+          <div class="bar bar--vanta" style="--value: 0.036; --width: 7">
+            <span class="bar__name">Vantablack</span>
+            <span class="bar__track"><span class="bar__fill"></span></span>
+            <span class="bar__num mono">0.036%</span>
+          </div>
+          <p class="bars__note mono dim">Bar length on a logarithmic scale</p>
+        </div>
+      </section>
+
+      <!-- 03 — LIGHT TEST -->
+      <section class="section section--test" id="light-test" aria-labelledby="test-title">
+        <div class="section__label mono" data-reveal>
+          <span>03</span>
+          <span class="dim">Light test</span>
+        </div>
+
+        <div class="test__intro">
+          <h2 class="display display--small" id="test-title" data-reveal>
+            Shine something<br />at it.
+          </h2>
+          <p data-reveal>
+            Three black surfaces, one light. Move across them — the glow you see is
+            proportional to what each one would really send back.
+          </p>
+        </div>
+
+        <div class="swatches" data-lighttest data-reveal>
+          <button class="swatch" type="button" data-reflectance="2.5" aria-describedby="swatch-1-note">
+            <span class="swatch__glow" aria-hidden="true"></span>
+            <span class="swatch__edge" aria-hidden="true"></span>
+            <span class="swatch__meta">
+              <span class="swatch__name">Black acrylic</span>
+              <span class="swatch__num mono">2.5%</span>
+            </span>
+            <span class="swatch__note" id="swatch-1-note">A good black paint. Still a grey.</span>
+          </button>
+
+          <button class="swatch" type="button" data-reflectance="0.5" aria-describedby="swatch-2-note">
+            <span class="swatch__glow" aria-hidden="true"></span>
+            <span class="swatch__edge" aria-hidden="true"></span>
+            <span class="swatch__meta">
+              <span class="swatch__name">Black velvet</span>
+              <span class="swatch__num mono">0.5%</span>
+            </span>
+            <span class="swatch__note" id="swatch-2-note">Fibres trap the light; some still escapes.</span>
+          </button>
+
+          <button
+            class="swatch swatch--vanta"
+            type="button"
+            data-reflectance="0.036"
+            aria-describedby="swatch-3-note"
+          >
+            <span class="swatch__glow" aria-hidden="true"></span>
+            <span class="swatch__edge" aria-hidden="true"></span>
+            <span class="swatch__meta">
+              <span class="swatch__name">Vantablack</span>
+              <span class="swatch__num mono">0.036%</span>
+            </span>
+            <span class="swatch__note" id="swatch-3-note">
+              The light goes in. Almost none comes out.
+            </span>
+          </button>
+        </div>
+
+        <p class="test__readout mono" data-lighttest-readout aria-live="polite">
+          Reflectance — move the light across a surface.
+        </p>
+        <p class="test__caveat mono dim">
+          Note: your display cannot render true Vantablack. #000000 is the floor.
+        </p>
+      </section>
+
+      <!-- 04 — STORY -->
+      <section class="section section--story" id="story" aria-labelledby="story-title">
+        <div class="section__label mono" data-reveal>
+          <span>04</span>
+          <span class="dim">Origin</span>
+        </div>
+
+        <div class="story__intro">
+          <h2 class="display" id="story-title" data-reveal>Grown,<br />not painted.</h2>
+          <p data-reveal>
+            Vantablack was developed by Surrey NanoSystems, a small British company working
+            on coatings for space instruments. It was never intended to be a colour.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li data-reveal>
+            <span class="timeline__year mono">2014</span>
+            <div>
+              <h3>First light, last light</h3>
+              <p>
+                Surrey NanoSystems announces Vantablack, grown at around 400 °C — cool enough
+                to coat aluminium. Its name comes from <em>vertically aligned nanotube
+                arrays</em>, and it absorbs 99.965% of visible light.
+              </p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="timeline__year mono">2016</span>
+            <div>
+              <h3>A version you can spray</h3>
+              <p>
+                Vantablack S-VIS arrives, sprayable and curable at room temperature, followed
+                by VBx2 — a version with about 1% reflectance, formulated for architecture,
+                where a surface still needs to read as a surface.
+              </p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="timeline__year mono">2016–17</span>
+            <div>
+              <h3>The blackest argument in art</h3>
+              <p>
+                Anish Kapoor acquires exclusive rights to use Vantablack in art. Artist Stuart
+                Semple responds by releasing Black 2.0 — a competing black paint — and banning
+                Kapoor from buying it. The pigment becomes a debate about who owns darkness.
+              </p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="timeline__year mono">Now</span>
+            <div>
+              <h3>Where it actually works</h3>
+              <p>
+                Space telescopes, star trackers, infrared sensors and satellite calibration
+                targets use it to suppress stray light. In optics, the darkest surface is not
+                an aesthetic choice. It is an instrument.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 05 — CLOSING -->
+      <section class="section section--close" id="close" aria-labelledby="close-title">
+        <p class="mono dim" data-reveal>05 — The end of the page</p>
+        <h2 class="close__line" id="close-title" data-reveal>
+          You have been looking at <span class="starlight">nothing</span>.
+        </h2>
+        <p class="close__body" data-reveal>
+          That is the point. Vantablack is a reminder that black is not a colour we invented —
+          it is what is left when light does not come back. Every pixel of this page's
+          background is switched off. The only thing you are seeing is the screen's own silence.
+        </p>
+        <div class="close__actions" data-reveal>
+          <button class="btn" type="button" data-fullscreen>
+            Go fullscreen <kbd>F</kbd>
+          </button>
+          <button class="btn btn--ghost" type="button" data-info-open>
+            Read the notes <span aria-hidden="true">?</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="mono dim">
+        Vantablack — a study in lightlessness. Facts from Surrey NanoSystems' published
+        figures.
+      </p>
+      <p class="mono dim">
+        Built by Kevin Joseph ·
+        <a href="https://github.com/somebeing2/personal-projects" rel="noopener">Source</a>
+      </p>
+    </footer>
+
+    <!-- INFO OVERLAY -->
+    <div class="overlay" data-info-dialog role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
+      <div class="overlay__inner">
+        <div class="overlay__head mono dim">
+          <span>Notes</span>
+          <button class="overlay__close" type="button" data-info-close aria-label="Close notes">
+            Close <kbd>Esc</kbd>
+          </button>
+        </div>
+
+        <h2 class="overlay__title" id="info-title">Vantablack</h2>
+
+        <div class="overlay__cols">
+          <div>
+            <p>
+              Vantablack absorbs up to 99.965% of visible light. It is not a pigment but a
+              surface: a dense array of vertically aligned carbon nanotubes, each far narrower
+              than a wavelength of light. Light entering the array is trapped and absorbed
+              before it can leave.
+            </p>
+            <p>
+              A screen cannot reproduce it. On an OLED display, the pixels you are looking at
+              are simply switched off — #000000 is the darkest black a display can show, and
+              the closest most of us will get.
+            </p>
+          </div>
+          <div>
+            <h3 class="mono dim">Controls</h3>
+            <dl class="keys">
+              <div><dt>Move</dt><dd>Reveal the wordmark</dd></div>
+              <div><dt><kbd>F</kbd></dt><dd>Toggle fullscreen</dd></div>
+              <div><dt><kbd>Esc</kbd></dt><dd>Close this panel</dd></div>
+              <div><dt><kbd>?</kbd></dt><dd>Open these notes</dd></div>
+            </dl>
+            <p class="overlay__fine mono dim">
+              On touch devices, drag a finger across the hero to move the light.
+            </p>
+          </div>
+        </div>
+
+        <p class="overlay__foot mono dim">
+          Vantablack® is a registered trademark of Surrey NanoSystems. This is an independent,
+          non-commercial tribute.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
