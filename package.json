@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 3000"
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "build:pages": "PAGES_BASE=/vantablack/ pnpm build",
+    "deploy:pages": "PAGES_BASE=/vantablack/ pnpm build && rm -rf /tmp/vb-pages && mkdir -p /tmp/vb-pages && cp -r dist/. /tmp/vb-pages/ && touch /tmp/vb-pages/.nojekyll && cd /tmp/vb-pages && git init -q -b gh-pages && git add -A && git commit -q -m 'Publish static build' && git push -f https://github.com/somebeing2/vantablack.git gh-pages"
   },
   "devDependencies": {
     "typescript": "^5.6.3",

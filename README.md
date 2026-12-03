@@ -57,3 +57,13 @@ itself.
 
 Built by Kevin Joseph. Vantablack® is a registered trademark of Surrey NanoSystems; this is an
 independent, non-commercial tribute.
+
+## Where it is hosted
+
+The public site is https://somebeing2.github.io/vantablack/ , served by GitHub Pages from the
+`gh-pages` branch of this repository. GitHub Pages serves project sites under `/<repo>/`, so
+the build uses `PAGES_BASE=/vantablack/`; page links inside the HTML are relative so the same
+source also works at a domain root.
+
+To publish an update, run `pnpm deploy:pages`, then commit the source change as usual. The
+Manus-hosted copy (private, `vantablack-gbuedaef.manus.space`) is kept as a preview only.
