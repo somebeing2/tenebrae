@@ -1151,6 +1151,10 @@ kbd {
     font-size: 16px;
   }
 
+  .topbar__nav {
+    gap: 16px;
+  }
+
   .definition__body {
     grid-template-columns: 1fr;
     gap: 0;
@@ -1200,6 +1204,12 @@ kbd {
 
   .footer {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar__nav [data-fullscreen] {
+    display: none;
   }
 }
 

@@ -1,21 +1,35 @@
 # Vantablack
 
-An interactive study in lightlessness. Vantablack is a coating of vertically aligned carbon
-nanotubes that absorbs 99.965% of visible light. This site is a small monument to that number:
-a pure-black room where the wordmark only exists while your light is on it.
+A near-black screen for tired eyes. Vantablack is what the darkest material ever made is
+called; this site borrows the name and the black, but its job is simple: give your eyes a
+place to rest, time the rest, and call you back with a soft sound.
 
-## What's here
+## The rest screen (`/`)
 
-- **Hero** — a full-viewport #000000 field; the VANTABLACK wordmark is almost invisible until a
-  soft radial light follows your pointer and reveals it through a mask.
-- **Definition** — what the material actually is: a forest of nanotubes, not a paint.
-- **Measurements** — animated figures and a logarithmic reflectance comparison against black
-  paint and black velvet.
-- **Light test** — three black surfaces lit by your pointer; each returns a glow proportional
-  to its real reflectance.
-- **Origin** — from Surrey NanoSystems' first demonstration in 2014 to the Anish Kapoor
-  controversy and its use in space optics.
-- **Notes overlay** — the "?" panel, fullscreen toggle, keyboard shortcuts.
+- **Pure black, low light.** Everything sits on `#000000` with muted greys; the timer is the
+  brightest thing on the page.
+- **Timer with seconds.** Presets 1 / 5 / 10 / 15 / 20 / 30 / 45 / 60 minutes, or a custom
+  length in minutes (`1.5` becomes `01:30`). Hours are shown when the rest is long.
+- **Always visible, never in the way.** The clock stays on screen; the controls fade after a
+  few seconds of stillness and return when you move the mouse, tap, or press a key.
+- **Fullscreen.** Starting a rest asks the browser for fullscreen so other tabs and windows
+  disappear. `F` toggles it at any time.
+- **End sound.** A soft chime, a low bell, or three soft tones, synthesised in the browser so
+  there are no audio files to download. You can load your own audio file (kept in the browser
+  between visits) and set the volume. `Test` plays the current choice.
+- **Calls you back.** When the timer ends the screen stays black, the time turns `00:00`, a
+  quiet line says the session is complete, and the chosen sound plays.
+- **Details that help:** pause / resume, `+5` minutes, reset, `T` hides the timer entirely for
+  true darkness, the screen is kept awake while resting, and the tab title shows the remaining
+  time.
+
+Keys: `Space` start/pause · `R` reset · `F` fullscreen · `T` hide timer.
+
+## The reading page (`/learn.html`)
+
+The long-form page about Vantablack — the pointer-revealed wordmark, the 99.965% figure, the
+reflectance light test and the story of Surrey NanoSystems — is kept as a secondary page,
+linked from the rest screen.
 
 ## Run it
 
@@ -25,16 +39,17 @@ pnpm dev      # http://localhost:3000
 pnpm build    # static output in dist/
 ```
 
-No backend, no database. Fonts (Space Grotesk, IBM Plex Mono) are self-hosted; the only
-network request is for the page itself.
+No backend and no database. Fonts are self-hosted; the only network request is the page
+itself.
 
-## Accessibility
+## Notes
 
-The site honours `prefers-reduced-motion`, keeps native cursors, exposes a skip link, uses
-semantic landmarks and a focus-trapped dialog, and gives the light test a keyboard path with
-an `aria-live` readout.
+- Sound needs one tap or click before the browser allows audio; starting a rest is enough.
+- Custom sounds are stored in IndexedDB, so they survive reloads in the same browser.
+- iPhone Safari does not support the Fullscreen API for web pages; the rest screen still works
+  without it.
 
 ## Credits
 
 Built by Kevin Joseph. Vantablack® is a registered trademark of Surrey NanoSystems; this is an
-independent, non-commercial tribute. Figures follow Surrey NanoSystems' published measurements.
+independent, non-commercial tribute.
