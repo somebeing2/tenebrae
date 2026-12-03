@@ -7,7 +7,7 @@ const easeOut = (t: number): number => 1 - Math.pow(1 - t, 3);
 
 function format(value: number, decimals: number): string {
   if (decimals > 0) return value.toFixed(decimals);
-  return Math.round(value).toLocaleString("en-US");
+  return String(Math.round(value));
 }
 
 function animateCount(el: HTMLElement): void {
