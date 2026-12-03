@@ -1,8 +1,8 @@
-# Vantablack
+# Tenebrae
 
-A near-black screen for tired eyes. Vantablack is what the darkest material ever made is
-called; this site borrows the name and the black, but its job is simple: give your eyes a
-place to rest, time the rest, and call you back with a soft sound.
+A near-black screen for tired eyes. Its job is simple: give your eyes a place to rest, time
+the rest, and call you back with a soft sound. The name comes from the Latin word for
+shadows; the page about the darkest material ever made, Vantablack, is kept as a side room.
 
 ## The rest screen (`/`)
 
@@ -55,14 +55,16 @@ itself.
 
 ## Credits
 
-Built by Kevin Joseph with Manus. Vantablack® is a registered trademark of Surrey NanoSystems; this is an
-independent, non-commercial tribute.
+Built by Kevin Joseph with Manus. An independent, non-commercial tribute.
+
+Tenebrae is named for the Latin word for shadows. It is not affiliated with Surrey
+NanoSystems; the Vantablack material is described here for interest only.
 
 ## Where it is hosted
 
-The public site is https://somebeing2.github.io/vantablack/ , served by GitHub Pages from the
+The public site is https://somebeing2.github.io/tenebrae/, served by GitHub Pages from the
 `gh-pages` branch of this repository. GitHub Pages serves project sites under `/<repo>/`, so
-the build uses `PAGES_BASE=/vantablack/`; page links inside the HTML are relative so the same
+the build uses `PAGES_BASE=/tenebrae/`; page links inside the HTML are relative so the same
 source also works at a domain root.
 
 To publish an update, commit the source change as usual, then run `pnpm deploy:pages`.

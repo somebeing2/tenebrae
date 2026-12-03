@@ -143,7 +143,7 @@ function init(): void {
 
     toggleLabel.textContent = running ? "Pause" : done ? "Rest again" : remainingMs < durationMs - 500 ? "Resume" : "Start rest";
 
-    document.title = running ? `${formatTime(remainingMs / 1000)} · Vantablack` : "Vantablack: rest your eyes";
+    document.title = running ? `${formatTime(remainingMs / 1000)} · Tenebrae` : "Tenebrae: rest your eyes";
   };
 
   /* ----------------------------------------------------------------- veil */
