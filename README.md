@@ -65,5 +65,4 @@ The public site is https://somebeing2.github.io/vantablack/ , served by GitHub P
 the build uses `PAGES_BASE=/vantablack/`; page links inside the HTML are relative so the same
 source also works at a domain root.
 
-To publish an update, run `pnpm deploy:pages`, then commit the source change as usual. The
-Manus-hosted copy (private, `vantablack-gbuedaef.manus.space`) is kept as a preview only.
+To publish an update, commit the source change as usual, then run `pnpm deploy:pages`.
