@@ -30,7 +30,7 @@
   --black: #000000;
   --ink: #f2f2f0;
   --gray: #8a8a88;
-  --dim: #5c5c5a;
+  --dim: #75756f;
   --hair: #171717;
   --hair-strong: #242424;
   --star: #cfd8e6;
@@ -75,6 +75,22 @@ body {
 ::selection {
   background: var(--star);
   color: var(--black);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #202020;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2e2e2e;
 }
 
 a {
