@@ -9,11 +9,12 @@ import { initLightTest } from "./lighttest";
 
 function boot(): void {
   const stage = document.querySelector<HTMLElement>("[data-stage]");
+  const title = document.querySelector<HTMLElement>(".hero__title");
   const dialog = document.querySelector<HTMLElement>("[data-info-dialog]");
   const lightTest = document.querySelector<HTMLElement>("[data-lighttest]");
   const readout = document.querySelector<HTMLElement>("[data-lighttest-readout]");
 
-  if (stage) initSpotlight(stage);
+  if (stage) initSpotlight(stage, title);
   initReveal();
   if (lightTest) initLightTest(lightTest, readout);
 

@@ -125,6 +125,9 @@
           <button class="link mono" type="button" data-hide-timer>
             Hide timer <kbd>T</kbd>
           </button>
+          <button class="link mono" type="button" data-flash-toggle aria-pressed="true">
+            Flash <span data-flash-state>On</span>
+          </button>
           <p class="dock__note mono dim" data-note aria-live="polite">
             Screen stays awake while the timer runs.
           </p>
@@ -139,6 +142,32 @@
       <button class="peek" type="button" data-peek aria-label="Show rest controls">
         <span class="mono">Controls</span>
       </button>
+
+      <div class="flash" data-flash aria-hidden="true"></div>
+
+      <div
+        class="guard"
+        data-guard
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="guard-title"
+        hidden
+      >
+        <div class="guard__box">
+          <p class="mono dim">Rest in progress</p>
+          <h2 class="guard__title" id="guard-title">Leave the rest?</h2>
+          <p class="guard__body">
+            Your eyes are still working. Leaving this page pauses the timer and ends the
+            fullscreen view — you can pick it up again from the rest screen.
+          </p>
+          <div class="guard__actions">
+            <button class="btn btn--primary" type="button" data-guard-stay>
+              Keep resting <kbd>Esc</kbd>
+            </button>
+            <button class="btn" type="button" data-guard-leave>Leave and pause</button>
+          </div>
+        </div>
+      </div>
     </main>
   </body>
 </html>

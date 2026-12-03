@@ -9,7 +9,7 @@ type Point = { x: number; y: number };
 const LERP = 0.11;
 const IDLE_AFTER = 2600;
 
-export function initSpotlight(stage: HTMLElement): void {
+export function initSpotlight(stage: HTMLElement, title?: HTMLElement | null): void {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -18,6 +18,8 @@ export function initSpotlight(stage: HTMLElement): void {
 
   let width = stage.clientWidth;
   let height = stage.clientHeight;
+  let titleOffsetX = 0;
+  let titleOffsetY = 0;
   let lastInput = 0;
   let hasMoved = false;
   let visible = true;
@@ -36,12 +38,25 @@ export function initSpotlight(stage: HTMLElement): void {
     }
 
     stage.style.setProperty("--lr", `${Math.min(Math.max(width * 0.34, 220), 520)}px`);
+
+    if (title) {
+      const titleRect = title.getBoundingClientRect();
+      const stageRect = stage.getBoundingClientRect();
+      titleOffsetX = titleRect.left - stageRect.left;
+      titleOffsetY = titleRect.top - stageRect.top;
+    }
+
     render();
   };
 
   const render = (): void => {
     stage.style.setProperty("--lx", `${current.x.toFixed(1)}px`);
     stage.style.setProperty("--ly", `${current.y.toFixed(1)}px`);
+
+    if (title) {
+      title.style.setProperty("--lx", `${(current.x - titleOffsetX).toFixed(1)}px`);
+      title.style.setProperty("--ly", `${(current.y - titleOffsetY).toFixed(1)}px`);
+    }
   };
 
   const setTarget = (x: number, y: number): void => {

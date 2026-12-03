@@ -308,8 +308,10 @@ kbd {
 .hero__stage {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding-bottom: 8vh;
   cursor: crosshair;
   touch-action: pan-y;
@@ -335,10 +337,7 @@ kbd {
 }
 
 .hero__title {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  position: relative;
   font-size: clamp(2.1rem, 10.1vw, 9.4rem);
   font-weight: 500;
   line-height: 0.92;
@@ -347,52 +346,29 @@ kbd {
   padding-left: 0.155em;
   white-space: nowrap;
   user-select: none;
-}
-
-.hero__ghost,
-.hero__lit {
-  display: block;
-}
-
-.hero__ghost {
-  color: #191919;
-}
-
-.hero__lit {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding-left: 0.155em;
-  color: var(--ink);
-  -webkit-mask-image: radial-gradient(
+  color: transparent;
+  background-image: radial-gradient(
     circle var(--lr, 30vmax) at var(--lx, 50%) var(--ly, 46%),
-    #000 0%,
-    rgba(0, 0, 0, 0.92) 18%,
-    rgba(0, 0, 0, 0.45) 38%,
-    rgba(0, 0, 0, 0.12) 56%,
-    transparent 72%
+    #f4f4f2 0%,
+    rgba(244, 244, 242, 0.92) 16%,
+    rgba(244, 244, 242, 0.5) 34%,
+    #1c1c1c 62%,
+    #1c1c1c 100%
   );
-  mask-image: radial-gradient(
-    circle var(--lr, 30vmax) at var(--lx, 50%) var(--ly, 46%),
-    #000 0%,
-    rgba(0, 0, 0, 0.92) 18%,
-    rgba(0, 0, 0, 0.45) 38%,
-    rgba(0, 0, 0, 0.12) 56%,
-    transparent 72%
-  );
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .hero__sub {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + clamp(70px, 11vw, 130px));
-  transform: translateX(-50%);
+  position: relative;
+  margin-top: clamp(26px, 4vh, 44px);
   color: var(--dim);
   white-space: nowrap;
   letter-spacing: 0.22em;
   opacity: 0;
   transition: opacity 1.2s var(--ease) 0.5s;
+  text-align: center;
+  max-width: 92vw;
 }
 
 .hero__sub span {

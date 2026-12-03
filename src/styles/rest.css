@@ -162,6 +162,7 @@
 .dock__label {
   color: var(--dim);
   margin-right: 4px;
+  line-height: 1;
 }
 
 .chip {
@@ -210,6 +211,7 @@
   color: var(--gray);
   font-size: 9.5px;
   letter-spacing: 0.18em;
+  line-height: 1.2;
 }
 
 .field input[type="number"],
@@ -298,6 +300,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gray);
+  white-space: nowrap;
   transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
 }
 
@@ -337,6 +340,7 @@
   color: var(--dim);
   letter-spacing: 0.18em;
   font-size: 9.5px;
+  white-space: nowrap;
 }
 
 .dock__row--meta .link:hover {
@@ -369,9 +373,8 @@
 
 .peek {
   position: fixed;
-  left: 50%;
-  bottom: 10px;
-  transform: translateX(-50%);
+  right: 14px;
+  bottom: 12px;
   padding: 6px 10px;
   opacity: 0;
   pointer-events: none;
@@ -387,6 +390,76 @@
 .is-veiled-ui .peek {
   opacity: 0.55;
   pointer-events: auto;
+}
+
+/* Finish flash ---------------------------------------------------------- */
+
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flash.is-flashing {
+  animation: flash-out 1.6s ease-out both;
+}
+
+@keyframes flash-out {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Leave guard ----------------------------------------------------------- */
+
+.guard {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.92);
+}
+
+.guard__box {
+  width: min(440px, 100%);
+  border: 1px solid var(--hair-strong);
+  background: #050505;
+  padding: 28px;
+}
+
+.guard__title {
+  margin: 14px 0 12px;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.guard__body {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.guard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .peek:hover {

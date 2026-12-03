@@ -18,7 +18,11 @@ place to rest, time the rest, and call you back with a soft sound.
   there are no audio files to download. You can load your own audio file (kept in the browser
   between visits) and set the volume. `Test` plays the current choice.
 - **Calls you back.** When the timer ends the screen stays black, the time turns `00:00`, a
-  quiet line says the session is complete, and the chosen sound plays.
+  quiet line says the session is complete, and the chosen sound plays. If **Flash** is on, the
+  whole screen flashes white at the same moment, so the sound and the light arrive together.
+- **Stay on the page.** While a rest runs, leaving the tab pauses the timer and tells you why;
+  the internal "Learn" link asks before it takes you away; closing or reloading prompts first.
+  (A web page cannot block other apps — for that, use the system's focus mode.)
 - **Details that help:** pause / resume, `+5` minutes, reset, `T` hides the timer entirely for
   true darkness, the screen is kept awake while resting, and the tab title shows the remaining
   time.

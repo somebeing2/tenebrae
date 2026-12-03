@@ -8,6 +8,7 @@ const KEYS = {
   volume: "vb.volume",
   hidden: "vb.hidden",
   custom: "vb.customName",
+  flash: "vb.flash",
 };
 
 const MAX_MINUTES = 600;
@@ -60,6 +61,12 @@ function init(): void {
   const hideBtn = document.querySelector<HTMLButtonElement>("[data-hide-timer]");
   const peek = document.querySelector<HTMLButtonElement>("[data-peek]");
   const note = document.querySelector<HTMLElement>("[data-note]");
+  const flashEl = document.querySelector<HTMLElement>("[data-flash]");
+  const flashBtn = document.querySelector<HTMLButtonElement>("[data-flash-toggle]");
+  const flashState = document.querySelector<HTMLElement>("[data-flash-state]");
+  const guardEl = document.querySelector<HTMLElement>("[data-guard]");
+  const guardStay = document.querySelector<HTMLButtonElement>("[data-guard-stay]");
+  const guardLeave = document.querySelector<HTMLButtonElement>("[data-guard-leave]");
 
   if (!timeEl || !statusEl || !hintEl || !progressEl || !dock || !toggleBtn || !toggleLabel) {
     return;
@@ -82,6 +89,10 @@ function init(): void {
   let veilId = 0;
   let noteId = 0;
   let wakeLock: WakeLockSentinel | null = null;
+  let flashOn = read(KEYS.flash) !== "0";
+  let guardHref: string | null = null;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const volume = (): number => Number.parseInt(volumeInput?.value ?? "60", 10) / 100;
   const sound = (): SoundId => (soundSelect?.value as SoundId) ?? "chime";
@@ -136,6 +147,35 @@ function init(): void {
   };
 
   /* ----------------------------------------------------------------- veil */
+
+  const triggerFlash = (): void => {
+    if (!flashOn || reduceMotion || !flashEl) return;
+    flashEl.classList.remove("is-flashing");
+    void flashEl.offsetWidth;
+    flashEl.classList.add("is-flashing");
+  };
+
+  const setFlash = (on: boolean): void => {
+    flashOn = on;
+    write(KEYS.flash, on ? "1" : "0");
+    flashBtn?.setAttribute("aria-pressed", String(on));
+    if (flashState) flashState.textContent = on ? "On" : "Off";
+  };
+
+  const hideGuard = (): void => {
+    guardHref = null;
+    if (guardEl) guardEl.hidden = true;
+  };
+
+  const showGuard = (href: string): void => {
+    guardHref = href;
+    if (!guardEl) {
+      window.location.href = href;
+      return;
+    }
+    guardEl.hidden = false;
+    guardStay?.focus();
+  };
 
   const veil = (on: boolean): void => {
     dock.classList.toggle("is-veiled", on);
@@ -222,6 +262,7 @@ function init(): void {
     veil(false);
     render();
     setNote("Rest finished. Open your eyes when you are ready.");
+    triggerFlash();
     const played = await audio.play(sound(), volume());
     if (!played && sound() === "custom") {
       setNote("No custom sound loaded — using the soft chime.", true);
@@ -245,15 +286,21 @@ function init(): void {
     render();
   };
 
+  const pause = (message?: string): void => {
+    if (!running) return;
+    remainingMs = Math.max(0, endAt - Date.now());
+    running = false;
+    stopTicking();
+    releaseWakeLock();
+    window.clearTimeout(veilId);
+    veil(false);
+    render();
+    if (message) setNote(message);
+  };
+
   const toggle = (): void => {
     if (running) {
-      remainingMs = Math.max(0, endAt - Date.now());
-      running = false;
-      stopTicking();
-      releaseWakeLock();
-      window.clearTimeout(veilId);
-      veil(false);
-      render();
+      pause();
       return;
     }
 
@@ -362,6 +409,17 @@ function init(): void {
 
   hideBtn?.addEventListener("click", toggleTimerVisibility);
   peek?.addEventListener("click", wakeUi);
+  flashBtn?.addEventListener("click", () => {
+    setFlash(!flashOn);
+    wakeUi();
+  });
+  guardStay?.addEventListener("click", hideGuard);
+  guardLeave?.addEventListener("click", () => {
+    const target = guardHref;
+    hideGuard();
+    pause();
+    if (target) window.location.href = target;
+  });
 
   soundSelect?.addEventListener("change", () => {
     write(KEYS.sound, sound());
@@ -402,6 +460,13 @@ function init(): void {
   document.addEventListener("pointermove", wakeUi, { passive: true });
   document.addEventListener("pointerdown", wakeUi, { passive: true });
   document.addEventListener("keydown", (event) => {
+    if (guardHref) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        hideGuard();
+      }
+      return;
+    }
     wakeUi();
     const target = event.target as HTMLElement | null;
     const typing = target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
@@ -421,11 +486,34 @@ function init(): void {
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) return;
+    if (document.hidden) {
+      if (running) {
+        pause("You left the page, so the rest paused. Press Space to continue.");
+      }
+      return;
+    }
     if (running) {
       tick();
       void requestWakeLock();
     }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!running) return;
+    const link = (event.target as HTMLElement | null)?.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#") || link.getAttribute("target") === "_blank") return;
+    const url = new URL(href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+    event.preventDefault();
+    showGuard(url.pathname + url.search + url.hash);
+  });
+
+  window.addEventListener("beforeunload", (event) => {
+    if (!running) return;
+    event.preventDefault();
+    event.returnValue = "";
   });
 
   /* ----------------------------------------------------------- initialise */
@@ -448,6 +536,8 @@ function init(): void {
     document.body.classList.add("timer-hidden");
     if (hideBtn) hideBtn.innerHTML = "Show timer <kbd>T</kbd>";
   }
+
+  setFlash(flashOn);
 
   showCustomSlot();
   syncPresets();
