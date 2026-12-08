@@ -968,6 +968,94 @@ kbd {
   line-height: 1.55;
 }
 
+.darkness__study-copy [data-study-body] p + p {
+  margin-top: 22px;
+}
+
+.darkness__probe {
+  position: relative;
+  min-height: clamp(180px, 25vw, 280px);
+  margin-top: clamp(32px, 5vw, 62px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--hair-strong);
+  background: #010101;
+  cursor: crosshair;
+}
+
+.darkness__probe:focus-visible {
+  outline: 1px solid var(--star);
+  outline-offset: 5px;
+}
+
+.darkness__probe-field,
+.darkness__probe-beam {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+}
+
+.darkness__probe-field {
+  z-index: -2;
+  opacity: 0.72;
+  background: radial-gradient(circle at 50% 50%, rgba(207, 216, 230, 0.12), transparent 25%), #020202;
+  transition: background 0.8s var(--ease), opacity 0.5s ease;
+}
+
+.darkness__probe-field.is-lit {
+  opacity: 1;
+  background: radial-gradient(circle 120px at var(--probe-x, 50%) var(--probe-y, 50%), rgba(207, 216, 230, 0.32), transparent 60%), #020202;
+}
+
+.darkness__probe-beam {
+  z-index: -1;
+  opacity: 0.36;
+  background: linear-gradient(110deg, transparent 42%, rgba(207, 216, 230, 0.12) 49%, rgba(207, 216, 230, 0.3) 50%, rgba(207, 216, 230, 0.08) 51%, transparent 58%);
+  transform: translateX(-12%);
+  transition: transform 1s var(--ease);
+}
+
+.darkness__probe:focus-visible .darkness__probe-beam,
+.darkness__probe:hover .darkness__probe-beam {
+  transform: translateX(12%);
+}
+
+.darkness__probe-label,
+.darkness__probe-readout {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+}
+
+.darkness__probe-label {
+  top: 22px;
+  color: var(--gray);
+  text-transform: none;
+  letter-spacing: 0.08em;
+}
+
+.darkness__probe-readout {
+  bottom: 22px;
+  color: var(--star);
+  letter-spacing: 0.12em;
+}
+
+.darkness__study[data-study-key="horizon"] .darkness__probe-field {
+  background: radial-gradient(circle at 50% 50%, #000 0 16%, rgba(188, 105, 56, 0.55) 20%, transparent 38%), #030201;
+}
+
+.darkness__study[data-study-key="coalsack"] .darkness__probe-field {
+  background: radial-gradient(ellipse at 28% 42%, rgba(110, 66, 54, 0.32), transparent 25%), repeating-linear-gradient(122deg, transparent 0 22px, rgba(137, 92, 69, 0.1) 23px 25px), #080707;
+}
+
+.darkness__study[data-study-key="infrared"] .darkness__probe-field {
+  background: radial-gradient(ellipse at 70% 40%, rgba(221, 143, 64, 0.46), transparent 18%), linear-gradient(125deg, #030303 15%, #17100b 55%, #070504 75%, #000 100%);
+}
+
+.darkness__study[data-study-key="singularity"] .darkness__probe-field {
+  background: radial-gradient(circle at 50% 50%, #000 0 13%, rgba(207, 216, 230, 0.09) 18%, transparent 42%), #000;
+}
+
 .darkness__facts {
   align-self: start;
   border-top: 1px solid var(--hair-strong);
@@ -1008,6 +1096,23 @@ kbd {
 .darkness__study-source a:hover {
   color: var(--star);
   text-decoration-color: var(--star);
+}
+
+.darkness__study-continue {
+  display: inline-flex;
+  gap: 12px;
+  margin-top: 24px;
+  color: var(--star);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.darkness__study-continue[hidden] {
+  display: none;
+}
+
+.darkness__study-continue:hover {
+  color: var(--ink);
 }
 
 .darkness__readout,
