@@ -9,7 +9,8 @@ shadows; the page about the darkest material ever made, Vantablack, is kept as a
 - **Pure black, low light.** Everything sits on `#000000` with muted greys; the timer is the
   brightest thing on the page.
 - **Timer with seconds.** Presets 1 / 5 / 10 / 15 / 20 / 30 / 45 / 60 minutes, or a custom
-  length in minutes (`1.5` becomes `01:30`). Hours are shown when the rest is long.
+  length in minutes (`1.5` becomes `01:30`). Hours are shown when the rest is long. The
+  `+5` control is capped at 600 minutes and the resulting duration is remembered.
 - **Always visible, never in the way.** The clock stays on screen; the controls fade after a
   few seconds of stillness and return when you move the mouse, tap, or press a key.
 - **Fullscreen.** Starting a rest asks the browser for fullscreen so other tabs and windows

@@ -1,4 +1,4 @@
-# Vantablack: ToDo
+# Tenebrae: ToDo
 
 ## [x] Hero: pure-black full-viewport opening with pointer-revealed wordmark
 - Full-viewport #000000 hero; VANTABLACK wordmark barely visible at rest (#191919).
@@ -31,4 +31,4 @@
 
 ## [x] Delivery
 - `app.config.ts` logo, favicon, OG image, `manus-routes.json`, static build config (`dist`).
-- Checkpoint 25f2028 pushed to `origin/main`; source mirrored to github.com/somebeing2/vantablack.
+- Source is hosted at `github.com/somebeing2/tenebrae` and published through GitHub Pages.

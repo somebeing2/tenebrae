@@ -342,9 +342,15 @@ function init(): void {
 
   const addFive = (): void => {
     const extra = 5 * 60_000;
+    const maxDurationMs = MAX_MINUTES * 60_000;
+    const nextDurationMs = Math.min(durationMs + extra, maxDurationMs);
+    const addedMs = nextDurationMs - durationMs;
+
+    if (addedMs <= 0) return;
+
     done = false;
     if (running) {
-      endAt += extra;
+      endAt += addedMs;
       remainingMs = Math.max(0, endAt - Date.now());
       window.clearTimeout(endId);
       endId = window.setTimeout(() => {
@@ -354,10 +360,11 @@ function init(): void {
         }
       }, remainingMs + 50);
     } else {
-      remainingMs += extra;
+      remainingMs = Math.min(remainingMs + addedMs, nextDurationMs);
     }
-    durationMs = Math.min(durationMs + extra, MAX_MINUTES * 60_000);
+    durationMs = nextDurationMs;
     durationMin = durationMs / 60_000;
+    write(KEYS.duration, String(durationMin));
     syncPresets();
     render();
   };
@@ -384,8 +391,12 @@ function init(): void {
 
   customInput?.addEventListener("change", () => {
     const value = Number.parseFloat(customInput.value);
-    if (Number.isFinite(value)) setDuration(value, false);
-    else customInput.value = String(durationMin);
+    if (Number.isFinite(value)) {
+      setDuration(value, false);
+      customInput.value = String(Number(durationMin.toFixed(2)));
+    } else {
+      customInput.value = String(Number(durationMin.toFixed(2)));
+    }
   });
 
   toggleBtn.addEventListener("click", () => {

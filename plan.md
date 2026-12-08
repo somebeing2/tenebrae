@@ -1,4 +1,4 @@
-# Vantablack: Implementation Plan
+# Tenebrae: Implementation Plan
 
 ## Product (revised after user clarification)
 
@@ -42,7 +42,7 @@ treatment from the approved Blueprint.
 ## Structure
 
 ```
-vantablack/
+tenebrae/
   index.html          rest screen
   learn.html          reading page
   src/ rest.ts, audio.ts, learn.ts, main.ts, spotlight.ts, reveal.ts, lighttest.ts,
