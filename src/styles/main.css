@@ -779,6 +779,177 @@ kbd {
   margin-top: 10px;
 }
 
+/* Darkness atlas ---------------------------------------------------------- */
+
+.darkness__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: var(--gutter);
+  align-items: end;
+  margin-bottom: clamp(50px, 8vh, 90px);
+}
+
+.darkness__intro p {
+  justify-self: end;
+  max-width: 40ch;
+}
+
+.darkness__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  max-width: var(--max);
+}
+
+.darkness-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 390px;
+  padding: 26px;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: left;
+  background: #010101;
+  border: 1px solid var(--hair);
+  transition: border-color 0.5s ease, background 0.5s ease;
+}
+
+.darkness-card:nth-child(n + 4) {
+  min-height: 330px;
+}
+
+.darkness-card:hover,
+.darkness-card:focus-visible,
+.darkness-card.is-active {
+  border-color: var(--hair-strong);
+}
+
+.darkness-card__field {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  opacity: 0.16;
+  transition: opacity 0.8s ease, transform 1.2s var(--ease);
+}
+
+.darkness-card:hover .darkness-card__field,
+.darkness-card:focus-visible .darkness-card__field,
+.darkness-card.is-active .darkness-card__field {
+  opacity: 0.9;
+  transform: scale(1.04);
+}
+
+.darkness-card--vanta .darkness-card__field {
+  background: radial-gradient(circle at 50% 42%, rgba(207, 216, 230, 0.2), transparent 25%),
+    radial-gradient(circle at 50% 42%, #101113 0%, #030303 32%, #000 62%);
+}
+
+.darkness-card--horizon .darkness-card__field {
+  background: radial-gradient(circle at 50% 42%, #000 0 17%, rgba(8, 8, 8, 0.98) 18% 23%,
+      rgba(188, 105, 56, 0.75) 24%, rgba(91, 48, 31, 0.3) 31%, transparent 48%),
+    radial-gradient(ellipse at 50% 42%, rgba(230, 145, 83, 0.35), transparent 28%), #000;
+}
+
+.darkness-card--coalsack .darkness-card__field {
+  background: radial-gradient(ellipse at 25% 35%, rgba(102, 57, 48, 0.42), transparent 28%),
+    radial-gradient(ellipse at 78% 70%, rgba(61, 77, 93, 0.3), transparent 36%),
+    repeating-linear-gradient(122deg, transparent 0 18px, rgba(137, 92, 69, 0.08) 19px 20px), #080707;
+}
+
+.darkness-card--infrared .darkness-card__field {
+  background: radial-gradient(ellipse at 68% 35%, rgba(221, 143, 64, 0.65), transparent 12%),
+    radial-gradient(ellipse at 34% 70%, rgba(151, 81, 49, 0.34), transparent 25%),
+    linear-gradient(125deg, #030303 15%, #17100b 55%, #070504 75%, #000 100%);
+}
+
+.darkness-card--singularity .darkness-card__field {
+  background: radial-gradient(circle at 50% 44%, #000 0 11%, rgba(12, 12, 12, 0.75) 14%, transparent 27%),
+    radial-gradient(circle at 50% 44%, rgba(207, 216, 230, 0.1), transparent 46%), #000;
+}
+
+.darkness-card__index,
+.darkness-card__verb {
+  color: var(--dim);
+}
+
+.darkness-card__index {
+  position: absolute;
+  top: 24px;
+  left: 26px;
+}
+
+.darkness-card__name {
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.darkness-card__verb {
+  margin-top: 10px;
+  color: var(--star);
+}
+
+.darkness-card__body {
+  max-width: 30ch;
+  margin-top: 18px;
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.darkness-card--horizon .darkness-card__verb,
+.darkness-card--infrared .darkness-card__verb {
+  color: #d2a17e;
+}
+
+.darkness-card--coalsack .darkness-card__verb {
+  color: #b9978d;
+}
+
+.darkness__readout,
+.darkness__note,
+.darkness__sources {
+  max-width: var(--max);
+  margin: 22px auto 0;
+  letter-spacing: 0.12em;
+}
+
+.darkness__readout {
+  color: var(--star);
+}
+
+.darkness__note {
+  margin-top: 10px;
+  max-width: 72ch;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+}
+
+.darkness__sources {
+  margin-top: 18px;
+  text-transform: none;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+}
+
+.darkness__sources a {
+  color: var(--gray);
+  text-decoration: underline;
+  text-decoration-color: var(--hair-strong);
+  text-underline-offset: 4px;
+}
+
+.darkness__sources a:hover {
+  color: var(--star);
+  text-decoration-color: var(--star);
+}
+
 /* --------------------------------------------------------------------------
    Story
    -------------------------------------------------------------------------- */
@@ -1110,13 +1281,15 @@ kbd {
   }
 
   .test__intro,
-  .story__intro {
+  .story__intro,
+  .darkness__intro {
     grid-template-columns: 1fr;
     gap: 26px;
   }
 
   .test__intro p,
-  .story__intro p {
+  .story__intro p,
+  .darkness__intro p {
     justify-self: start;
   }
 
@@ -1125,9 +1298,18 @@ kbd {
     gap: 2px;
   }
 
+  .darkness__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .swatch {
     height: 200px;
     justify-content: flex-end;
+  }
+
+  .darkness-card,
+  .darkness-card:nth-child(n + 4) {
+    min-height: 320px;
   }
 
   .overlay__cols {
@@ -1156,6 +1338,10 @@ kbd {
 
   .definition__body .lede {
     grid-column: auto;
+  }
+
+  .darkness__grid {
+    grid-template-columns: 1fr;
   }
 
   .hero__foot .mono:first-child,
