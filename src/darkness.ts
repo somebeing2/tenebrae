@@ -104,6 +104,19 @@ const initDarknessAtlas = (): void => {
     card.addEventListener("focus", () => select(card));
   });
 
+  document.querySelectorAll<HTMLAnchorElement>("[data-study-jump]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const key = link.dataset.studyJump;
+      const card = cards.find((item) => item.dataset.darknessCard === key);
+      if (!card) return;
+
+      select(card);
+      document.querySelector<HTMLButtonElement>("[data-info-close]")?.click();
+      window.setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "center" }), 460);
+    });
+  });
+
   select(cards[0]);
 };
 

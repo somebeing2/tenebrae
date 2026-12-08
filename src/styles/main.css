@@ -1284,6 +1284,39 @@ kbd {
   color: var(--dim);
 }
 
+.overlay__atlas-links {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+
+.overlay__atlas-links a {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--gray);
+  font-size: 14px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.overlay__atlas-links a span {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.overlay__atlas-links a:hover {
+  color: var(--star);
+  border-color: var(--hair-strong);
+}
+
+.overlay__controls-title {
+  margin-top: 0;
+}
+
 .keys {
   display: grid;
   gap: 12px;
