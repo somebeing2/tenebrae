@@ -72,6 +72,11 @@ body {
   overflow-x: hidden;
 }
 
+[data-vanta-deep-dive][hidden],
+.darkness__study-continue[hidden] {
+  display: none !important;
+}
+
 ::selection {
   background: var(--star);
   color: var(--black);
@@ -972,6 +977,31 @@ kbd {
   margin-top: 22px;
 }
 
+.darkness__chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--hair-strong);
+}
+
+.darkness__chapters section {
+  padding: 22px 22px 8px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.darkness__chapters h4 {
+  margin-bottom: 16px;
+  color: var(--star);
+  letter-spacing: 0.12em;
+}
+
+.darkness__chapters p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
 .darkness__probe {
   position: relative;
   min-height: clamp(180px, 25vw, 280px);
@@ -1105,10 +1135,6 @@ kbd {
   color: var(--star);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-.darkness__study-continue[hidden] {
-  display: none;
 }
 
 .darkness__study-continue:hover {
@@ -1552,6 +1578,10 @@ kbd {
   .darkness__study-grid {
     grid-template-columns: 1fr;
     gap: 34px;
+  }
+
+  .darkness__chapters {
+    grid-template-columns: 1fr;
   }
 
   .overlay__cols {

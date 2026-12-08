@@ -8,6 +8,7 @@ type Study = {
   sourceLabel: string;
   probeLabel: string;
   probeReadout: string;
+  chapters: Array<[string, string]>;
 };
 
 const studies: Record<string, Study> = {
@@ -24,6 +25,7 @@ const studies: Record<string, Study> = {
     sourceLabel: "Vantablack technology",
     probeLabel: "Move the light across the material",
     probeReadout: "Light returns: almost none",
+    chapters: [["What the eye loses", "When a surface returns almost no light, edges and depth cues weaken. The object has not disappeared; the visual evidence that describes its shape has been removed."], ["How it is used", "Ultra-black coatings suppress stray reflections in telescopes, sensors, and optical instruments. Darkness here is an engineered performance, measured by what does not come back."], ["Continue the study", "The original Vantablack chapters below take this further through measurements, the light comparison, and the coating's history."]],
   },
   horizon: {
     kicker: "02 · boundary",
@@ -38,6 +40,7 @@ const studies: Record<string, Study> = {
     sourceLabel: "NASA Black Hole Anatomy",
     probeLabel: "Move the light toward the boundary",
     probeReadout: "Light returns: from outside only",
+    chapters: [["What the boundary means", "The horizon is defined by possible futures, not by a visible shell. An observer falling through it would not strike a wall at the boundary."], ["What we can see", "The black centre is inferred from its effect on nearby light and matter. Accretion disks, lensing, and photon rings belong to the region outside the horizon."], ["Why it stays dark", "Once a ray crosses the horizon, its path cannot return to a distant observer. The darkness is a limit on communication, not a coloured surface."]],
   },
   coalsack: {
     kicker: "03 · dust cloud",
@@ -52,6 +55,7 @@ const studies: Record<string, Study> = {
     sourceLabel: "NASA Caldwell 99",
     probeLabel: "Move the light across the dust",
     probeReadout: "Visible light returns: blocked",
+    chapters: [["A cloud in front of a galaxy", "The Coalsack sits in front of the Milky Way's star field. Its darkness is a silhouette made by material between the stars and the observer."], ["What the dust does", "Dust grains scatter and absorb visible wavelengths. Dense regions extinguish the background until the cloud reads as a shape against a brighter field."], ["A different view", "Infrared and other longer wavelengths can reveal parts of the cloud and the objects behind it. The same place changes when the observer changes the light."]],
   },
   infrared: {
     kicker: "04 · wavelength",
@@ -66,6 +70,7 @@ const studies: Record<string, Study> = {
     sourceLabel: "NASA Infrared Astronomy",
     probeLabel: "Change the wavelength of the light",
     probeReadout: "Infrared returns: hidden structure",
+    chapters: [["Visible darkness", "A dust lane can look empty because visible light is scattered or absorbed before it reaches us. Human vision sees the missing signal, not the hidden object."], ["Changing the instrument", "Infrared has longer wavelengths than visible light and can pass through dusty regions more easily. Telescopes convert that invisible signal into a map we can inspect."], ["A new image, not a new cloud", "Infrared does not switch the dust off. It gives the observer another route through the veil, revealing warm dust and objects that the visible image leaves out."]],
   },
   singularity: {
     kicker: "05 · limit",
@@ -80,6 +85,7 @@ const studies: Record<string, Study> = {
     sourceLabel: "NASA Black Hole Anatomy",
     probeLabel: "Move the light toward the limit",
     probeReadout: "Light returns: the question remains",
+    chapters: [["Where the picture ends", "A singularity is not an image of a black object. It is a prediction inside general relativity, where the theory describes infinite density at a central point."], ["A limit in the model", "The prediction may describe a physical structure, or it may show that relativity is incomplete in that regime. Quantum effects are expected to matter there."], ["Why it belongs here", "Singularity black is the atlas's one poetic study. It keeps the question visible without presenting an abstract idea as a measurable colour."]],
   },
 };
 
@@ -100,11 +106,13 @@ const initDarknessAtlas = (): void => {
   const probeField = study.querySelector<HTMLElement>(".darkness__probe-field");
   const probeLabel = study.querySelector<HTMLElement>("[data-probe-label]");
   const probeReadout = study.querySelector<HTMLElement>("[data-probe-readout]");
+  const chapters = study.querySelector<HTMLElement>("[data-study-chapters]");
+  const vantaDeepDive = Array.from(document.querySelectorAll<HTMLElement>("[data-vanta-deep-dive]"));
   const cards = Array.from(atlas.querySelectorAll<HTMLButtonElement>("[data-darkness-card]"));
 
   const renderStudy = (key: string): void => {
     const selected = studies[key];
-    if (!selected || !kicker || !title || !lede || !body || !facts || !source || !probeLabel || !probeReadout) return;
+    if (!selected || !kicker || !title || !lede || !body || !facts || !source || !probeLabel || !probeReadout || !chapters) return;
 
     kicker.textContent = selected.kicker;
     title.textContent = selected.title;
@@ -118,6 +126,12 @@ const initDarknessAtlas = (): void => {
     study.dataset.studyKey = key;
     probeLabel.textContent = selected.probeLabel;
     probeReadout.textContent = selected.probeReadout;
+    chapters.innerHTML = selected.chapters
+      .map(([heading, copy]) => `<section><h4 class="mono dim">${heading}</h4><p>${copy}</p></section>`)
+      .join("");
+    vantaDeepDive.forEach((section) => {
+      section.hidden = key !== "vanta";
+    });
     if (continuation) continuation.hidden = key !== "vanta";
   };
 
