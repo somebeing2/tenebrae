@@ -911,6 +911,105 @@ kbd {
   color: #b9978d;
 }
 
+.darkness__study {
+  margin-top: 2px;
+  padding: clamp(28px, 4vw, 54px);
+  border: 1px solid var(--hair);
+  background: #030303;
+}
+
+.darkness__study-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.darkness__study-kicker {
+  color: var(--star);
+}
+
+.darkness__study-prompt {
+  text-transform: none;
+  letter-spacing: 0.08em;
+}
+
+.darkness__study-title {
+  margin: 28px 0 32px;
+  color: var(--ink);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.darkness__study-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+  gap: clamp(28px, 6vw, 90px);
+}
+
+.darkness__study-copy {
+  max-width: 66ch;
+}
+
+.darkness__study-copy p {
+  color: var(--gray);
+  font-size: 15.5px;
+  line-height: 1.8;
+}
+
+.darkness__study-copy .darkness__study-lede {
+  margin-bottom: 24px;
+  color: var(--ink);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.darkness__facts {
+  align-self: start;
+  border-top: 1px solid var(--hair-strong);
+}
+
+.darkness__facts div {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.8fr) minmax(0, 1.2fr);
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.darkness__facts dt {
+  letter-spacing: 0.12em;
+}
+
+.darkness__facts dd {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.darkness__study-source {
+  margin-top: 36px;
+  text-transform: none;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+}
+
+.darkness__study-source a {
+  color: var(--gray);
+  text-decoration: underline;
+  text-decoration-color: var(--hair-strong);
+  text-underline-offset: 4px;
+}
+
+.darkness__study-source a:hover {
+  color: var(--star);
+  text-decoration-color: var(--star);
+}
+
 .darkness__readout,
 .darkness__note,
 .darkness__sources {
@@ -1312,6 +1411,11 @@ kbd {
     min-height: 320px;
   }
 
+  .darkness__study-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
   .overlay__cols {
     grid-template-columns: 1fr;
   }
@@ -1383,6 +1487,14 @@ kbd {
 
   .footer {
     flex-direction: column;
+  }
+
+  .darkness__study-head {
+    display: block;
+  }
+
+  .darkness__study-prompt {
+    margin-top: 10px;
   }
 }
 
