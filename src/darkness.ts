@@ -186,7 +186,14 @@ const initDarknessAtlas = (): void => {
     });
   });
 
-  select(cards[0]);
+  cards.forEach((card) => {
+    card.classList.remove("is-active");
+    card.setAttribute("aria-pressed", "false");
+  });
+  vantaDeepDive.forEach((section) => {
+    section.hidden = true;
+  });
+  if (continuation) continuation.hidden = true;
 };
 
 initDarknessAtlas();
