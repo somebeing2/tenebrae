@@ -1,3 +1,5 @@
+import { initLightTest } from "./lighttest";
+
 type Study = {
   kicker: string;
   title: string;
@@ -107,7 +109,8 @@ const initDarknessAtlas = (): void => {
   const probeLabel = study.querySelector<HTMLElement>("[data-probe-label]");
   const probeReadout = study.querySelector<HTMLElement>("[data-probe-readout]");
   const chapters = study.querySelector<HTMLElement>("[data-study-chapters]");
-  const vantaDeepDive = Array.from(document.querySelectorAll<HTMLElement>("[data-vanta-deep-dive]"));
+  const vantaMount = document.querySelector<HTMLElement>("[data-vanta-mount]");
+  const vantaTemplate = document.querySelector<HTMLTemplateElement>("[data-vanta-deep-dive]");
   const cards = Array.from(atlas.querySelectorAll<HTMLButtonElement>("[data-darkness-card]"));
 
   const renderStudy = (key: string): void => {
@@ -129,9 +132,19 @@ const initDarknessAtlas = (): void => {
     chapters.innerHTML = selected.chapters
       .map(([heading, copy]) => `<section><h4 class="mono dim">${heading}</h4><p>${copy}</p></section>`)
       .join("");
-    vantaDeepDive.forEach((section) => {
-      section.hidden = key !== "vanta";
-    });
+    if (vantaMount) {
+      vantaMount.replaceChildren();
+      if (key === "vanta" && vantaTemplate) {
+        const fragment = vantaTemplate.content.cloneNode(true) as DocumentFragment;
+        vantaMount.appendChild(fragment);
+        const lightTest = vantaMount.querySelector<HTMLElement>("[data-lighttest]");
+        const lightReadout = vantaMount.querySelector<HTMLElement>("[data-lighttest-readout]");
+        if (lightTest) initLightTest(lightTest, lightReadout);
+        vantaMount.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => {
+          element.classList.add("is-in");
+        });
+      }
+    }
     if (continuation) continuation.hidden = key !== "vanta";
   };
 
@@ -190,9 +203,7 @@ const initDarknessAtlas = (): void => {
     card.classList.remove("is-active");
     card.setAttribute("aria-pressed", "false");
   });
-  vantaDeepDive.forEach((section) => {
-    section.hidden = true;
-  });
+  vantaMount?.replaceChildren();
   if (continuation) continuation.hidden = true;
 };
 
