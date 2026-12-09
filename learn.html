@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tenebrae: 99.965% of light, gone</title>
+    <meta
+      name="description"
+      content="Vantablack is the darkest material ever made, a forest of carbon nanotubes that swallows 99.965% of visible light. An interactive study in lightlessness."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Tenebrae" />
+    <meta
+      property="og:description"
+      content="The darkest material ever made. Move your light to reveal it."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="og.png" />
+    <link rel="icon" href="/tenebrae/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/tenebrae/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/tenebrae/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      html,
+      body {
+        background: #000;
+        margin: 0;
+      }
+    </style>
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+    <script type="module" crossorigin src="/tenebrae/assets/learn-CAPz3Stm.js"></script>
+    <link rel="modulepreload" crossorigin href="/tenebrae/assets/main-B5MfD6Jz.js">
+    <link rel="stylesheet" crossorigin href="/tenebrae/assets/main-5CB16CbE.css">
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-rule" aria-hidden="true"><span data-progress></span></div>
+
+    <header class="topbar" data-chrome>
+      <a class="mark" href="./" aria-label="Tenebrae, back to the rest screen">
+        <span class="mark__glyph" aria-hidden="true"></span>
+        <span class="mark__name">Tenebrae</span>
+      </a>
+      <p class="topbar__readout mono" aria-hidden="true">
+        <span data-clock>--:--:--</span> <span class="dim">IST</span>
+        <span class="dot"></span>
+        <span class="dim">#000000</span>
+      </p>
+      <nav class="topbar__nav" aria-label="Primary">
+          <a class="link mono" href="./">Rest</a>
+        <button class="link mono" type="button" data-fullscreen>
+          Fullscreen <kbd>F</kbd>
+        </button>
+        <button
+          class="info-btn mono"
+          type="button"
+          data-info-open
+          aria-haspopup="dialog"
+          aria-label="About this page"
+        >
+          ?
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- 00: HERO -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__stage" data-stage>
+          <div class="hero__lamp" data-lamp aria-hidden="true"></div>
+
+          <h1 class="hero__title" id="hero-title">TENEBRAE</h1>
+
+          <p class="hero__sub mono" data-hero-sub>
+            <span>Five</span> ways darkness takes shape
+          </p>
+        </div>
+
+        <div class="hero__foot" data-chrome>
+          <p class="mono dim">A study in lightlessness</p>
+          <p class="mono hero__hint" data-hint>Move your cursor to reveal</p>
+          <a class="hero__scroll mono" href="#darkness">
+            Scroll <span class="rule" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 01: DARKNESS ATLAS -->
+      <section class="section section--darkness" id="darkness" aria-labelledby="darkness-title">
+        <div class="section__label mono" data-reveal>
+          <span>01</span>
+          <span class="dim">Darkness atlas</span>
+        </div>
+
+        <div class="darkness__intro">
+          <h2 class="display display--small" id="darkness-title" data-reveal>
+            Not all black<br />means the same thing.
+          </h2>
+          <p data-reveal>
+            A surface can absorb light. A horizon can trap it. Dust can hide it. Choose a study,
+            move the light, and follow the mechanism instead of only reading its name.
+          </p>
+        </div>
+
+        <div class="darkness__grid" data-darkness data-reveal>
+          <button class="darkness-card darkness-card--vanta" type="button" data-darkness-card="vanta" aria-pressed="false">
+            <span class="darkness-card__field" aria-hidden="true"></span>
+            <span class="darkness-card__index mono">01 · material</span>
+            <span class="darkness-card__name">Vantablack</span>
+            <span class="darkness-card__verb mono">Light absorbed</span>
+            <span class="darkness-card__body">A forest of carbon nanotubes catches light before it can return.</span>
+          </button>
+
+          <button class="darkness-card darkness-card--horizon" type="button" data-darkness-card="horizon" aria-pressed="false">
+            <span class="darkness-card__field" aria-hidden="true"></span>
+            <span class="darkness-card__index mono">02 · boundary</span>
+            <span class="darkness-card__name">Event horizon</span>
+            <span class="darkness-card__verb mono">Light trapped</span>
+            <span class="darkness-card__body">Past this boundary, escape is no longer a path light can take.</span>
+          </button>
+
+          <button class="darkness-card darkness-card--coalsack" type="button" data-darkness-card="coalsack" aria-pressed="false">
+            <span class="darkness-card__field" aria-hidden="true"></span>
+            <span class="darkness-card__index mono">03 · dust cloud</span>
+            <span class="darkness-card__name">Coalsack</span>
+            <span class="darkness-card__verb mono">Light blocked</span>
+            <span class="darkness-card__body">A dense veil of interstellar dust cuts off the visible stars behind it.</span>
+          </button>
+
+          <button class="darkness-card darkness-card--infrared" type="button" data-darkness-card="infrared" aria-pressed="false">
+            <span class="darkness-card__field" aria-hidden="true"></span>
+            <span class="darkness-card__index mono">04 · wavelength</span>
+            <span class="darkness-card__name">Infrared veil</span>
+            <span class="darkness-card__verb mono">Darkness revealed</span>
+            <span class="darkness-card__body">A cloud that is opaque in visible light can open when we change the wavelength.</span>
+          </button>
+
+          <button class="darkness-card darkness-card--singularity" type="button" data-darkness-card="singularity" aria-pressed="false">
+            <span class="darkness-card__field" aria-hidden="true"></span>
+            <span class="darkness-card__index mono">05 · limit</span>
+            <span class="darkness-card__name">Singularity black</span>
+            <span class="darkness-card__verb mono">Beyond the image</span>
+            <span class="darkness-card__body">A name for the point where the picture ends and the question remains.</span>
+          </button>
+        </div>
+
+        <article class="darkness__study" data-darkness-study aria-live="polite" aria-atomic="true">
+          <div class="darkness__study-head">
+          <p class="darkness__study-kicker mono" data-study-kicker>01–05 · atlas</p>
+            <p class="darkness__study-prompt mono dim">Selected study</p>
+          </div>
+          <h3 class="darkness__study-title" data-study-title>Choose a study</h3>
+          <div class="darkness__study-grid">
+            <div class="darkness__study-copy">
+              <p class="darkness__study-lede" data-study-lede>Five forms of darkness are waiting below.</p>
+              <div data-study-body><p>Select a card to open its full reading, facts, source, and individual light probe.</p><p>Vantablack is one study among five. It does not open until you choose it.</p></div>
+            </div>
+            <dl class="darkness__facts" data-study-facts><div><dt class="mono dim">Studies</dt><dd>five</dd></div><div><dt class="mono dim">Interaction</dt><dd>choose, then move light</dd></div><div><dt class="mono dim">Order</dt><dd>your choice</dd></div></dl>
+          </div>
+          <div class="darkness__chapters" data-study-chapters></div>
+          <p class="darkness__study-source mono dim">
+            Read the source: <a data-study-source href="https://www.vantablack.co.uk/vantablack-technology" target="_blank" rel="noopener">Vantablack technology</a>
+          </p>
+          <div class="darkness__chapters darkness__deep-dive" data-study-deep-dive></div>
+          <div class="darkness__probe" data-study-probe tabindex="0" role="img" aria-label="Interactive light probe">
+            <span class="darkness__probe-field" aria-hidden="true"></span>
+            <span class="darkness__probe-beam" aria-hidden="true"></span>
+            <span class="darkness__probe-label mono" data-probe-label>Choose a study to move the light</span>
+            <span class="darkness__probe-readout mono" data-probe-readout>No study selected</span>
+          </div>
+        </article>
+
+        <p class="darkness__readout mono" data-darkness-readout aria-live="polite">
+          Choose a study · five ways darkness takes shape
+        </p>
+        <p class="darkness__note mono dim">
+          The first four studies describe observable phenomena. Singularity black is a poetic
+          coda, not a scientific colour or a claim about what lies inside a black hole.
+        </p>
+        <p class="darkness__sources mono dim">
+          Sources: <a href="https://science.nasa.gov/universe/black-holes/" rel="noopener">NASA Black Hole Basics</a>
+          · <a href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-99/" rel="noopener">NASA Caldwell 99</a>
+          · <a href="https://science.nasa.gov/universe/stories/quick-reads/decoding-nebulae/" rel="noopener">NASA Decoding Nebulae</a>
+        </p>
+      </section>
+
+
+      <!-- 06: CLOSING -->
+      <section class="section section--close" id="close" aria-labelledby="close-title">
+        <p class="mono dim" data-reveal>06. The end of the page</p>
+        <h2 class="close__line" id="close-title" data-reveal>
+          You have been looking at <span class="starlight">nothing</span>.
+        </h2>
+        <p class="close__body" data-reveal>
+          That is the point. All of it is a reminder that black is not a colour we invented.
+          It is what is left when light does not come back. Every pixel of this page's
+          background is switched off. The only thing you are seeing is the screen's own silence.
+        </p>
+        <div class="close__actions" data-reveal>
+          <button class="btn" type="button" data-fullscreen>
+            Go fullscreen <kbd>F</kbd>
+          </button>
+          <button class="btn btn--ghost" type="button" data-info-open>
+            Read the notes <span aria-hidden="true">?</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="mono dim">
+        Tenebrae: a study in lightlessness. Facts from Surrey NanoSystems' published
+        figures.
+      </p>
+      <p class="mono dim">
+        Built by Kevin Joseph ·
+        <a href="https://github.com/somebeing2/tenebrae" rel="noopener">Source</a>
+      </p>
+    </footer>
+
+    <!-- INFO OVERLAY -->
+    <div class="overlay" data-info-dialog role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
+      <div class="overlay__inner">
+        <div class="overlay__head mono dim">
+          <span>Notes</span>
+          <button class="overlay__close" type="button" data-info-close aria-label="Close notes">
+            Close <kbd>Esc</kbd>
+          </button>
+        </div>
+
+          <h2 class="overlay__title" id="info-title">Darkness atlas</h2>
+
+        <div class="overlay__cols">
+          <div>
+            <p>
+              This page studies five different ways darkness appears. Vantablack absorbs light
+              in a material surface. An event horizon traps it behind a boundary. The Coalsack
+              blocks it with dust, while infrared reveals what visible light cannot show.
+            </p>
+            <p>
+              Singularity black is the atlas's poetic coda: a name for the point where a model
+              reaches its limit. Select any study below to jump to its image and full reading.
+            </p>
+          </div>
+          <div>
+            <h3 class="mono dim">Explore the studies</h3>
+            <nav class="overlay__atlas-links" aria-label="Darkness studies">
+              <a href="#darkness" data-study-jump="vanta"><span>01</span> Vantablack</a>
+              <a href="#darkness" data-study-jump="horizon"><span>02</span> Event horizon</a>
+              <a href="#darkness" data-study-jump="coalsack"><span>03</span> Coalsack</a>
+              <a href="#darkness" data-study-jump="infrared"><span>04</span> Infrared veil</a>
+              <a href="#darkness" data-study-jump="singularity"><span>05</span> Singularity black</a>
+            </nav>
+            <h3 class="mono dim overlay__controls-title">Controls</h3>
+            <dl class="keys">
+              <div><dt>Move</dt><dd>Reveal the wordmark</dd></div>
+              <div><dt><kbd>F</kbd></dt><dd>Toggle fullscreen</dd></div>
+              <div><dt><kbd>Esc</kbd></dt><dd>Close this panel</dd></div>
+              <div><dt><kbd>?</kbd></dt><dd>Open these notes</dd></div>
+            </dl>
+            <p class="overlay__fine mono dim">
+              On touch devices, drag a finger across the hero to move the light.
+            </p>
+          </div>
+        </div>
+
+        <p class="overlay__foot mono dim">
+          Built by Kevin Joseph with Manus. An independent, non-commercial tribute.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tenebrae: rest your eyes</title>
+    <meta
+      name="description"
+      content="A near-black screen for tired eyes. Set a rest timer, go fullscreen, close your eyes, and be called back by a soft tone."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Tenebrae: rest your eyes" />
+    <meta
+      property="og:description"
+      content="A near-black screen with a rest timer and a soft tone when your eyes are due back."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="og.png" />
+    <link rel="icon" href="/tenebrae/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/tenebrae/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/tenebrae/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      html,
+      body {
+        background: #000;
+        margin: 0;
+      }
+    </style>
+    <script type="module" crossorigin src="/tenebrae/assets/rest-Kp20Ai1N.js"></script>
+    <link rel="modulepreload" crossorigin href="/tenebrae/assets/main-B5MfD6Jz.js">
+    <link rel="stylesheet" crossorigin href="/tenebrae/assets/main-5CB16CbE.css">
+    <link rel="stylesheet" crossorigin href="/tenebrae/assets/rest-B83bcgzH.css">
+  </head>
+
+  <body class="rest-body">
+    <a class="skip" href="#rest-main">Skip to rest controls</a>
+
+    <main class="rest" id="rest-main">
+      <header class="rest__head" data-chrome>
+        <a class="mark" href="./" aria-label="Tenebrae rest screen">
+          <span class="mark__glyph" aria-hidden="true"></span>
+          <span class="mark__name">Tenebrae</span>
+          <span class="mark__tag mono">Rest</span>
+        </a>
+        <nav class="rest__nav" aria-label="Other">
+          <a class="link mono" href="learn.html">Explore the darkness atlas</a>
+        </nav>
+      </header>
+
+      <section class="clock" aria-label="Rest timer">
+        <p class="clock__status mono" data-status>Ready</p>
+        <p class="clock__time" data-time role="timer" aria-live="off">20:00</p>
+        <div class="clock__track" aria-hidden="true"><span data-progress></span></div>
+        <p class="clock__hint mono" data-hint>Choose a length below, then start</p>
+      </section>
+
+      <section class="dock" data-dock aria-label="Rest controls">
+        <div class="dock__row dock__row--presets" role="group" aria-label="Rest length presets">
+          <span class="dock__label mono">Rest for</span>
+          <button class="chip" type="button" data-preset="1">1<span>m</span></button>
+          <button class="chip" type="button" data-preset="5">5<span>m</span></button>
+          <button class="chip" type="button" data-preset="10">10<span>m</span></button>
+          <button class="chip" type="button" data-preset="15">15<span>m</span></button>
+          <button class="chip is-active" type="button" data-preset="20">20<span>m</span></button>
+          <button class="chip" type="button" data-preset="30">30<span>m</span></button>
+          <button class="chip" type="button" data-preset="45">45<span>m</span></button>
+          <button class="chip" type="button" data-preset="60">60<span>m</span></button>
+        </div>
+
+        <div class="dock__row dock__row--main">
+          <label class="field mono" for="custom-min">
+            Custom
+            <input
+              id="custom-min"
+              type="number"
+              inputmode="decimal"
+              min="0.1"
+              max="600"
+              step="0.5"
+              value="20"
+            />
+            <span class="dim">min</span>
+          </label>
+
+          <div class="dock__actions">
+            <button class="btn btn--primary" type="button" data-toggle>
+              <span data-toggle-label>Start rest</span> <kbd>Space</kbd>
+            </button>
+            <button class="btn btn--icon" type="button" data-plus aria-label="Add five minutes">
+              +5
+            </button>
+            <button class="btn btn--icon" type="button" data-reset aria-label="Reset timer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="dock__row dock__row--sound">
+          <label class="field mono" for="sound">
+            End sound
+            <select id="sound">
+              <option value="chime">Soft chime</option>
+              <option value="bell">Low bell</option>
+              <option value="pulse">Three soft tones</option>
+              <option value="custom">My own sound</option>
+            </select>
+          </label>
+
+          <label class="field field--file mono" data-custom-file hidden>
+            <span class="file-label" data-file-label>Load audio</span>
+            <input id="custom-audio" type="file" accept="audio/*" />
+          </label>
+
+          <label class="field field--volume mono" for="volume">
+            Volume
+            <input id="volume" type="range" min="0" max="100" step="1" value="60" />
+            <output data-volume-out>60%</output>
+          </label>
+
+          <button class="btn btn--icon" type="button" data-test aria-label="Test the end sound">
+            Test
+          </button>
+        </div>
+
+        <div class="dock__row dock__row--meta">
+          <button class="link mono" type="button" data-fullscreen>
+            Fullscreen <kbd>F</kbd>
+          </button>
+          <button class="link mono" type="button" data-hide-timer>
+            Hide timer <kbd>T</kbd>
+          </button>
+          <button class="link mono" type="button" data-flash-toggle aria-pressed="true">
+            Flash <span data-flash-state>On</span>
+          </button>
+          <p class="dock__note mono dim" data-note aria-live="polite">
+            Screen stays awake while the timer runs.
+          </p>
+        </div>
+      </section>
+
+      <footer class="rest__foot mono dim" data-chrome>
+        <span>Space start / pause · R reset · F fullscreen · T hide timer</span>
+        <span>Built for tired eyes</span>
+      </footer>
+
+      <button class="peek" type="button" data-peek aria-label="Show rest controls">
+        <span class="mono">Controls</span>
+      </button>
+
+      <div class="flash" data-flash aria-hidden="true"></div>
+
+      <div
+        class="guard"
+        data-guard
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="guard-title"
+        hidden
+      >
+        <div class="guard__box">
+          <p class="mono dim">Rest in progress</p>
+          <h2 class="guard__title" id="guard-title">Leave the rest?</h2>
+          <p class="guard__body">
+            Your eyes are still working. Leaving this page pauses the timer and ends the
+            fullscreen view. You can pick it up again from the rest screen.
+          </p>
+          <div class="guard__actions">
+            <button class="btn btn--primary" type="button" data-guard-stay>
+              Keep resting <kbd>Esc</kbd>
+            </button>
+            <button class="btn" type="button" data-guard-leave>Leave and pause</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
